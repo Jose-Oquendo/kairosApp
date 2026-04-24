@@ -1,0 +1,20 @@
+{
+    "name": "jomdev/kairos",
+    "type": "project",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Jomdev\\Kairos\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Juan Oquendo",
+            "email": "oquendojuanjose@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "symfony/dotenv": "^7.4"
+    }
+}

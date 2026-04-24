@@ -1,0 +1,9 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+@import './base.css';
+@import './client.css';
+@import './mobile.css';
+
+.home-container{
+	background-color: var(--kairos-dark);
+}

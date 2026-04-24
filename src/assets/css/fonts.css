@@ -1,0 +1,184 @@
+
+@font-face {
+    font-family: "Avenir-Black";
+    src: url("fuentes/Avenir/Avenir-Black.ttf") format("truetype");
+}
+
+
+@font-face {
+    font-family: "Avenir-BlackOblique";
+    src: url("fuentes/Avenir/Avenir-BlackOblique.ttf") format("truetype");
+}
+
+
+
+@font-face {
+    font-family: "Avenir-Bold";
+    src: url("fuentes/Avenir/Avenir-Heavy.ttf") format("truetype");
+}
+
+
+
+@font-face {
+    font-family: "Avenir-BoldOblique";
+    src: url("fuentes/Avenir/Avenir-HeavyOblique.ttf") format("truetype");
+}
+
+
+@font-face {
+    font-family: "Avenir-Medium";
+    src: url("fuentes/Avenir/Avenir-Medium.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Avenir-MediumOblique";
+    src: url("fuentes/Avenir/Avenir-MediumOblique.ttf") format("truetype");
+}
+
+
+@font-face {
+    font-family: "Avenir-Regular";
+    src: url("fuentes/Avenir/Avenir-Roman.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Avenir-Oblique";
+    src: url("fuentes/Avenir/Avenir-Oblique.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Avenir-Light";
+    src: url("fuentes/Avenir/Avenir-Light.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Avenir-LightOblique";
+    src: url("fuentes/Avenir/Avenir-LightOblique.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Nunito-ExtraBold";
+    src: url("fuentes/nunito/NunitoExtraBold/nunito-extrabold-webfont.ttf") format("truetype"), url("fuentes/nunito/NunitoExtraBold/nunito-extrabold-webfont.eot?") format("eot"),
+        url("fuentes/nunito/NunitoExtraBold/nunito-extrabold-webfont.woff") format("woff"), url("fuentes/nunito/NunitoExtraBold/nunito-extrabold-webfont.svg#nunito-extrabold-webfont") format("svg");
+}
+
+@font-face {
+    font-family: "OpenSans-Regular-Global";
+    src: url("fuentes/open-sans/opensans_regular/OpenSans-Regular-webfont.ttf") format("truetype"), url("fuentes/open-sans/opensans_regular/OpenSans-Regular-webfont.eot?") format("eot"),
+        url("fuentes/open-sans/opensans_regular/OpenSans-Regular-webfont.woff") format("woff"),
+        url("fuentes/open-sans/opensans_regular/OpenSans-Regular-webfont.svg#OpenSans-Regular-webfont") format("svg");
+}
+
+@font-face {
+    font-family: "OpenSans-SemiBold-Global";
+    src: url("fuentes/open-sans/opensans_semibold/OpenSans-Semibold.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "PaytoneOne-Regular";
+    src: url("../Scss/fuentes/Paytone_One/PaytoneOne-Regular.ttf") format("truetype");
+}
+
+/* @font-face {
+    font-family: "Avenir-Black";
+    src: url("fuentes/Avenir/Avenir-Black.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-blackob";
+    src: url("fuentes/Avenir/Avenir-BlackOblique.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-book";
+    src: url("fuentes/Avenir/Avenir-Book.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-bookob";
+    src: url("fuentes/Avenir/Avenir-BookOblique.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-heavy";
+    src: url("fuentes/Avenir/Avenir-Heavy.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-heavyob";
+    src: url("fuentes/Avenir/Avenir-HeavyOblique.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-light";
+    src: url("fuentes/Avenir/Avenir-Light.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-lightob";
+    src: url("fuentes/Avenir/Avenir-LightOblique.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-medium";
+    src: url("fuentes/Avenir/Avenir-Medium.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-mediumob";
+    src: url("fuentes/Avenir/Avenir-MediumOblique.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-ob";
+    src: url("fuentes/Avenir/Avenir-Oblique.ttf") format("truetype");
+}
+@font-face {
+    font-family: "av-roman";
+    src: url("fuentes/Avenir/Avenir-Roman.ttf") format("truetype");
+}
+@font-face {
+    font-family: "Avenir-Black";
+    src: url("fuentes/Avenir/Avenir-Black.ttf") format("truetype");
+} */
+@font-face {
+    font-family: "h-bold";
+    src: url("fuentes/Helvetica/Helvetica-Bold.ttf") format("truetype");
+}
+@font-face {
+    font-family: "PaytoneOne-Regular";
+    src: url("fuentes/PaytoneOne/PaytoneOne-Regular.ttf") format("truetype");
+}
+
+/*Roboto*/
+@font-face{font-family: 'roboto-anton-regular';
+           src: url('fuentes/template1/fuentes/Anton/Anton-Regular.ttf') format('truetype');}
+
+@font-face {font-family: 'roboto-bold';
+            src: url('fuentes/template1/fuentes/Roboto/Roboto-Bold.ttf')  format('truetype');}
+
+@font-face {font-family: 'roboto-regular';
+            src: url('fuentes/template1/fuentes/Roboto/Roboto-Regular.ttf')  format('truetype');}
+
+@font-face {font-family: 'roboto-it';
+            src: url('fuentes/template1/fuentes/Roboto/Roboto-LightItalic.ttf')  format('truetype');}
+
+@font-face {font-family: 'black';
+            src: url('fuentes/template1/fuentes/Roboto/Roboto-Black.ttf')  format('truetype');}
+
+/*monserrate*/
+@font-face {
+    font-family: "Montserrat-Regular";
+    src: url("fuentes/Montserrat/static/Montserrat-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Montserrat-bold";
+    src: url("fuentes/Montserrat/static/Montserrat-Bold.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Montserrat-semibold";
+    src: url("fuentes/Montserrat/static/Montserrat-SemiBold.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Montserrat-light";
+    src: url("fuentes/Montserrat/static/Montserrat-Light.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Montserrat-Italic";
+    src: url("fuentes/Montserrat/static/Montserrat-Italic.ttf") format("truetype");
+}
+
