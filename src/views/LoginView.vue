@@ -13,8 +13,12 @@ const errorMsg = ref('');
 const handleSubmit = async () => {
   try {
     errorMsg.value = '';
-    await authStore.login({ email: email.value, password: password.value });
-    router.push('/dashboard'); // Redirigir al éxito
+    await authStore.handleLogin({ email: email.value, password: password.value });
+    if (authStore.isLoggedIn) {
+      router.push('/dashboard'); // Redirigir al éxito
+    } else {
+      errorMsg.value = 'Credenciales inválidas'; // Mostrar mensaje de error si no se inicia sesión correctamente
+    }
   } catch (err) {
     errorMsg.value = err; // Mostrar el error que viene del store/axios
   }

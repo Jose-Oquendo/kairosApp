@@ -1,14 +1,18 @@
 <script setup>
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 import { useDashboardStore } from '@/stores/Controllers/dashboard';
+import { useEmployeesStore } from '@/stores/Controllers/employees';
 
 const authStore = useAuthStore();
+const employeesStore = useEmployeesStore();
 const dashboardStore = useDashboardStore();
+const employee = ref(null);
 
 // Cargar métricas al inicializar la vista (Llamada al backend PHP)
-onMounted(() => {
-    dashboardStore.fetchDashboardData();
+onMounted(async () => {
+  employee.value = await employeesStore.getEmployeeById(authStore.user.id);
+  dashboardStore.fetchDashboardData();
 });
 
 /**
@@ -42,23 +46,22 @@ const getTypeClass = (type) => {
 </script>
 
 <template>
-    <main class="dashboard-container">
-        <section class="dashboard-header">
-            <!-- Encabezado -->
-            <div class="header-intro">
-                <h1 class="title">Dashboard Analítico</h1>
-                <p class="subtitle">Bienvenido, <strong>{{ authStore.user?.name || 'Operador' }}</strong>. Resumen
+    <main class="panel-container">
+        <div class="page-header dashboard-header">
+            <div class="title-section">
+                <h1 class="page-title">Dashboard Analítico</h1>
+                <p class="page-subtitle">Bienvenido, <strong>{{ authStore.user?.name || 'Operador' }}</strong>. Resumen
                     operativo de Call Center y PQRS.</p>
             </div>
-            <!-- Filtros y Controles -->
-            <div class="header-actions">
-                <button class="btn btn-primary" @click="dashboardStore.fetchDashboardData()"
-                    :disabled="dashboardStore.isLoading">
-                    <span v-if="dashboardStore.isLoading">↻ Actualizando...</span>
-                    <span v-else>↻ Actualizar Datos</span>
-                </button>
+            <div class="employee-summary" v-if="employee">
+              <div>
+                <p><strong>Nombre:</strong> {{ employee.name }}</p>
+                <p><strong>Correo:</strong> {{ employee.email }}</p>
+                <p><strong>Rol:</strong> {{ employee.role }}</p>
+              </div>
+              <div class="emp-avatar">{{ employee.name.charAt(0) }}{{ employee.name.split(' ')[1] ? employee.name.split(' ')[1].charAt(0) : '' }}</div>
             </div>
-        </section>
+        </div>
         <!-- Encabezado del Dashboard -->
         <section class="dashboard-content">
             <!-- Estados de Carga y Error -->
@@ -75,6 +78,11 @@ const getTypeClass = (type) => {
                 <!-- Bloque 1: Métricas de Call Center -->
                 <section class="widget-group">
                     <h2 class="group-title">Rendimiento Call Center</h2>
+                    <button class="btn btn-primary" @click="dashboardStore.fetchDashboardData()"
+                        :disabled="dashboardStore.isLoading">
+                        <span v-if="dashboardStore.isLoading">↻ Actualizando...</span>
+                        <span v-else>↻ Actualizar Datos</span>
+                    </button>
                     <div class="cards-grid">
                         <div class="kpi-card">
                             <div class="kpi-icon primary-bg">📞</div>
@@ -174,7 +182,15 @@ const getTypeClass = (type) => {
 </template>
 
 <style scoped>
-/*
+
+.employee-summary {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.emp-avatar { width: 80px; height: 80px; border-radius: 50%; background: #3b82f6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 2rem; }
+
+/*************************************************** */
 .status-box {
     display: flex;
     flex-direction: column;
@@ -231,6 +247,7 @@ const getTypeClass = (type) => {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.75rem;
+    margin-top: 1rem;
 }
 
 .kpi-card {
@@ -423,19 +440,6 @@ const getTypeClass = (type) => {
 }
 
 @media (max-width: 768px) {
-    .dashboard-container {
-        padding: 1.25rem;
-    }
-
-    .dashboard-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.25rem;
-    }
-
-    .header-actions {
-        width: 100%;
-    }
 
     .btn-primary {
         width: 100%;
@@ -457,5 +461,5 @@ const getTypeClass = (type) => {
         white-space: nowrap;
     }
 }
-*/
+
 </style>

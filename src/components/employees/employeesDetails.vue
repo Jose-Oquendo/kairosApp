@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+// import { useRouter } from 'vue-router';
 import { useEmployeesStore } from '@/stores/Controllers/employees';
 
 const props = defineProps({
@@ -10,7 +10,7 @@ const props = defineProps({
   }
 });
 
-const router = useRouter();
+// const router = useRouter();
 const employeesStore = useEmployeesStore();
 const employee = ref(null);
 const isLoading = ref(true);
@@ -20,9 +20,12 @@ onMounted(async () => {
   if (employeesStore.data_employees.length === 0) {
     await employeesStore.fetchEmployees();
   }
-  
-  employee.value = employeesStore.getEmployeeById(props.id);
+
+  employee.value = await employeesStore.getEmployeeById(props.id);
+  console.log(employee.value);
   isLoading.value = false;
+  employeesStore.pagetitle = "";
+  employeesStore.subtitle = "";
 });
 
 const getStatusBadge = (status) => {
@@ -33,18 +36,33 @@ const getStatusBadge = (status) => {
   };
   return mapping[status] || 'status-neutral';
 };
+
+const returnToList = () => {
+  employeesStore.view_details = false;
+  employeesStore.view_create = false;
+  employeesStore.pagetitle = "";
+  employeesStore.subtitle = "";
+};
+
+const setEditForm = async () => {
+  employeesStore.view_create = true;
+  employeesStore.view_details = false;
+  await employeesStore.populateEditForm(employee.value);
+};
+
 </script>
 
 <template>
-  <div class="profile-container">
+  <div>
+    <div class="action-section">
+      <button class="btn btn-back" @click="returnToList">← Volver al Directorio</button>
+    </div>
     <div v-if="isLoading || !employee" class="loader-box">
       <div class="spinner"></div>
       <p>Localizando expediente del operador en la base de datos...</p>
     </div>
-
     <template v-else>
-      <header class="profile-header">
-        <button class="btn-back" @click="router.back()">← Volver al Directorio</button>
+      <div class="profile-header">
         <div class="header-content">
           <div class="header-identity">
             <div class="avatar-large">{{ employee.name.charAt(0) }}{{ employee.name.split(' ')[1] ? employee.name.split(' ')[1].charAt(0) : '' }}</div>
@@ -55,10 +73,10 @@ const getStatusBadge = (status) => {
           </div>
           <div class="header-actions">
             <span class="status-indicator" :class="getStatusBadge(employee.status)">{{ employee.status }}</span>
-            <button class="btn-edit">Editar Datos / Permisos</button>
+            <button class="btn-edit" @click="setEditForm">Editar Datos / Permisos</button>
           </div>
         </div>
-      </header>
+      </div>
 
       <div class="panels-grid">
         <!-- Panel 1: Info Base -->
@@ -83,7 +101,7 @@ const getStatusBadge = (status) => {
         <!-- Panel 2: Rendimiento -->
         <section class="panel-card perf-panel">
           <h3>Métricas de Rendimiento General (Histórico)</h3>
-          
+
           <div class="metrics-grid">
             <div class="metric-box">
               <span class="m-icon">✅</span>
@@ -110,7 +128,7 @@ const getStatusBadge = (status) => {
               </div>
               <div class="bar-bg"><div class="bar-fill csat-color" :style="{ width: (employee.performance.csatRating / 5) * 100 + '%' }"></div></div>
             </div>
-            
+
             <div class="bar-item">
               <div class="bar-head">
                 <span>Tasa Efectiva de Resolución (FCR)</span>
@@ -127,13 +145,12 @@ const getStatusBadge = (status) => {
 </template>
 
 <style scoped>
-.profile-container { padding: 2.5rem; background-color: #f1f5f9; min-height: calc(100vh - 60px); font-family: 'Inter', sans-serif;}
-
 .loader-box { padding: 5rem; text-align: center; color: #64748b; font-size: 1.1rem; }
 .spinner { border: 4px solid #e2e8f0; border-top: 4px solid #3b82f6; border-radius: 50%; width: 45px; height: 45px; animation: spin 1s linear infinite; margin: 0 auto 1.5rem; }
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
 .profile-header { margin-bottom: 2rem; }
+
 .btn-back { background: transparent; border: none; color: #64748b; font-weight: 600; padding: 0; margin-bottom: 1.5rem; cursor: pointer; transition: color 0.2s;}
 .btn-back:hover { color: #0f172a; }
 
@@ -178,7 +195,6 @@ const getStatusBadge = (status) => {
 
 /* REGLAS MOBILE (Constraint final) */
 @media (max-width: 900px) {
-  .profile-container { padding: 1.25rem; }
   .header-content { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 1.5rem; }
   .header-identity { width: 100%; flex-direction: column; text-align: center; }
   .header-actions { width: 100%; flex-direction: column; gap: 1rem; }

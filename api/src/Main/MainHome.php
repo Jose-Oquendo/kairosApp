@@ -76,6 +76,9 @@ class MainHome
 			$model->setUser($item['email']);
 			$model->setPass($item['password']);
 			$query = $this->controller->login($model);
+		} else if( isset($item['op']) && $item['op'] == 'logout') {
+			$model->setUser($item['email']);
+			$query = $this->controller->logout($model);
 		}
 		// if ( isset($item['op']) && $item['op'] == 'setEvidences' ) {
 		// 	$model->setId($item['consecutive']);

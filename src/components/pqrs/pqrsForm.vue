@@ -1,47 +1,34 @@
 <script setup>
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { defineProps, defineEmits } from 'vue';
 
-const router = useRouter();
-const isSubmitting = ref(false);
-
-const formData = ref({
-  type: 'Petición',
-  topic: '',
-  citizenName: '',
-  citizenId: '',
-  email: '',
-  description: ''
+const props = defineProps({
+  formData: {
+    type: Object,
+    required: true
+  },
+  isSubmitting: {
+    type: Boolean,
+    default: false
+  }
 });
 
-/**
- * Función simulada para enviar el formulario al backend PHP (Controller).
- */
-const submitPqrs = async () => {
-  isSubmitting.value = true;
-  try {
-    // Aquí iría el axios.post('/api/src/Main/Controllers/PqrsController.php')
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    alert('PQRS Radicada exitosamente. El ticket ha sido generado.');
-    router.push('/pqrs/list');
-  } catch (error) {
-    alert('Ocurrió un error al radicar la solicitud.');
-  } finally {
-    isSubmitting.value = false;
-  }
+const emit = defineEmits(['cancel', 'submit']);
+
+const handleSubmit = () => {
+  emit('submit');
 };
 </script>
 
 <template>
   <div class="create-container">
     <header class="form-header">
-      <button class="btn-back" @click="router.back()">← Regresar</button>
+      <button class="btn-back" @click="emit('cancel')">← Regresar</button>
       <h1 class="title">Radicar Nueva Solicitud</h1>
       <p class="subtitle">Ingrese los datos para registrar una Petición, Queja, Reclamo o Sugerencia.</p>
     </header>
 
     <main class="form-card">
-      <form @submit.prevent="submitPqrs" class="pqrs-form">
+      <form @submit.prevent="handleSubmit" class="pqrs-form">
         <!-- SECCIÓN: Datos de contacto -->
         <fieldset class="form-section">
           <legend>Información del Ciudadano</legend>
@@ -86,7 +73,7 @@ const submitPqrs = async () => {
         </fieldset>
 
         <div class="form-actions">
-          <button type="button" class="btn-cancel" @click="router.push('/pqrs/list')">Cancelar</button>
+          <button type="button" class="btn-cancel" @click="emit('cancel')">Cancelar</button>
           <button type="submit" class="btn-submit" :disabled="isSubmitting">
             {{ isSubmitting ? 'Radicando...' : 'Radicar PQRS' }}
           </button>
@@ -98,9 +85,8 @@ const submitPqrs = async () => {
 
 <style scoped>
 .create-container {
-  padding: 2.5rem;
-  background-color: #f8fafc;
-  min-height: calc(100vh - 60px);
+  padding: 0;
+  background-color: transparent;
   color: #334155;
   font-family: 'Inter', system-ui, sans-serif;
   display: flex;
@@ -241,9 +227,7 @@ const submitPqrs = async () => {
   box-shadow: none;
 }
 
-/* REGLAS MOBILE (Constraint final) */
 @media (max-width: 768px) {
-  .create-container { padding: 1.25rem; }
   .form-card { padding: 1.5rem; }
   .form-grid { grid-template-columns: 1fr; }
   .form-actions { flex-direction: column; }

@@ -10,6 +10,8 @@ class Employees
     private $name;
     private $lastName;
     private $id;
+    private $usuario;
+    private $idcard;
     private $email;
     private $role; 
     private $department; 
@@ -56,6 +58,18 @@ class Employees
     {
         return $this->pass;
     }
+    function getId()
+    {
+        return $this->id;
+    }
+    function getUsuario()
+    {
+        return $this->usuario;
+    }
+    function getIdCard()
+    {
+        return $this->idcard;
+    }
 
     /*****/
 
@@ -78,6 +92,14 @@ class Employees
     function setId($value)
     {
         $this->id = $value;
+    }
+    function setUsuario($value)
+    {
+        $this->usuario = $value;
+    }
+    function setIdCard($value)
+    {
+        $this->idcard = $value;
     }
     function setEmail($value)
     {

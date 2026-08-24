@@ -1,28 +1,20 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref } from 'vue';
 
-const router = useRouter();
-const pqrsList = ref([]);
-const isLoading = ref(true);
-const searchTerm = ref('');
-
-// Cargar PQR simuladas (A reemplazar luego con llamada al controller PHP)
-onMounted(() => {
-  setTimeout(() => {
-    pqrsList.value = [
-      { id: 'PQ-1001', topic: 'Falla en plataforma web', type: 'Queja', status: 'En Proceso', date: '2026-03-21', citizen: 'Juan Pérez' },
-      { id: 'PQ-1002', topic: 'Cobro injustificado', type: 'Reclamo', status: 'Pendiente', date: '2026-03-20', citizen: 'María Gómez' },
-      { id: 'PQ-1003', topic: 'Certificado de paz y salvo', type: 'Petición', status: 'Resuelto', date: '2026-03-19', citizen: 'Carlos Ruiz' },
-      { id: 'PQ-1004', topic: 'Mejorar horario de atención', type: 'Sugerencia', status: 'Pendiente', date: '2026-03-18', citizen: 'Ana Torres' },
-    ];
-    isLoading.value = false;
-  }, 600);
+const props = defineProps({
+  pqrsList: {
+    type: Array,
+    required: true
+  },
+  isLoading: {
+    type: Boolean,
+    default: false
+  }
 });
 
-const goToDetail = (id) => {
-  router.push(`/pqrs/${id}`);
-};
+const emit = defineEmits(['viewDetails', 'createPqr']);
+
+const searchTerm = ref('');
 
 const getStatusBadge = (status) => {
   const map = {
@@ -42,7 +34,7 @@ const getStatusBadge = (status) => {
         <p class="page-subtitle">Visualice y gestione todas las Peticiones, Quejas, Reclamos y Sugerencias activas e históricas.</p>
       </div>
       <div>
-        <button class="btn-primary" @click="router.push('/pqrs/create')">+ Nueva Radicación</button>
+        <button class="btn-primary" @click="emit('createPqr')">+ Nueva Radicación</button>
       </div>
     </header>
 
@@ -79,7 +71,7 @@ const getStatusBadge = (status) => {
               <span class="status-badge" :class="getStatusBadge(pqrs.status)">{{ pqrs.status }}</span>
             </td>
             <td>
-              <button class="btn-action" @click="goToDetail(pqrs.id)">Ver Operación</button>
+              <button class="btn-action" @click="emit('viewDetails', pqrs.id)">Ver Operación</button>
             </td>
           </tr>
         </tbody>
@@ -90,9 +82,8 @@ const getStatusBadge = (status) => {
 
 <style scoped>
 .pqrs-container {
-  padding: 2.5rem;
-  background-color: #f8fafc;
-  min-height: calc(100vh - 60px);
+  padding: 0; /* Removido el padding exagerado, ahora será manejado por el View padre */
+  background-color: transparent;
   color: #334155;
   font-family: 'Inter', system-ui, sans-serif;
 }
@@ -260,9 +251,8 @@ const getStatusBadge = (status) => {
 
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-/* REGLAS MOBILE (Constraint final) */
+/* REGLAS MOBILE */
 @media (max-width: 768px) {
-  .pqrs-container { padding: 1.25rem; }
   .page-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .btn-primary { width: 100%; text-align: center; }
   .search-input { max-width: 100%; }

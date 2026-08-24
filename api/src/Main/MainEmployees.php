@@ -62,6 +62,9 @@ class MainEmployees
 			$model->setFilter($item['filter']);
 			$model->setLimit($item['limit']);
 			$query = $this->controller->get_list_employees($model);
+		} else if ( isset($option) && $option == 'EmployeeInfo' ) {
+			$model->setId($item['idemployee']);
+			$query = $this->controller->get_employee_data($model);
 		}
 
 		return ['message' => $query['state'], 'payload' => $query['result']];
@@ -83,14 +86,16 @@ class MainEmployees
 		if( isset($option) && $option == 'newEmployee') {
 			$model->setName($item['name']);
 			$model->setLastName($item['lastName']);
-			$model->setId($item['identityCard']);
+			$model->setId($item['id']);
+			$model->setUsuario($item['usuario']);
+			$model->setIdCard($item['identityCard']);
 			$model->setEmail($item['email']);
 			$model->setRole($item['role']);
 			$model->setDept($item['department']);
 			$model->setContract($item['contractType']);
-			$model->setPass($item['tempPassword']);
+			$model->setPass($item['password']);
 
-			$query = $this->controller->set_new_employee($model);
+			$query = $this->controller->set_employee($model);
 		}
 		// if ( isset($option) && $option == 'setEvidences' ) {
 		// 	$model->setId($item['consecutive']);
@@ -101,29 +106,32 @@ class MainEmployees
 	}
 
 	private function put() {
-		$item = json_decode(file_get_contents('php://input'), true);
-		$option = $item['op'] ?? null;
-		if(isset($item['data'])) {
-			$item = $item['data'];
-		}
+		// $item = json_decode(file_get_contents('php://input'), true);
+		// $option = $item['op'] ?? null;
+		// if(isset($item['data'])) {
+		// 	$item = $item['data'];
+		// }
 
-		$query = [
-            "state" => "",
-            "result" => ""
-        ];
-		$model = new Model;
-		if ( isset($option) && $option == 'updateEmployee') {
-			$model->setName($item['name']);
-			$model->setLastName($item['lastName']);		
-			$model->setId($item['identityCard']);
-			$model->setEmail($item['email']);
-			$model->setRole($item['role']);
-			$model->setDept($item['department']);
-			$model->setContract($item['contractType']);
-			$model->setPass($item['tempPassword']);
-			$query = $this->controller->update_employee($model);
-		} 
-		return ['message' => $query['state'], 'payload' => $query['result']];
+		// $query = [
+        //     "state" => "",
+        //     "result" => ""
+        // ];
+		// $model = new Model;
+		// if ( isset($option) && $option == 'updateEmployee') {
+		// 	$model->setName($item['name']);
+		// 	$model->setLastName($item['lastName']);		
+		// 	$model->setId($item['id']);
+		// 	$model->setIdCard($item['identityCard']);
+		// 	$model->setEmail($item['email']);
+		// 	$model->setRole($item['role']);
+		// 	$model->setUsuario($item['usuario']);
+		// 	$model->setDept($item['department']);
+		// 	$model->setContract($item['contractType']);
+		// 	$model->setPass($item['tempPassword']);
+		// 	$query = $this->controller->set_employee($model);
+		// } 
+		// return ['message' => $query['state'], 'payload' => $query['result']];
+		return ['message' => '', 'payload' => ''];
 	}
 
 	private function delete() {

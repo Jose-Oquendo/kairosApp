@@ -10,123 +10,58 @@ use Conn;
 
 class EmployeesController extends Employees
 {
-	private $conn;
+	private Conn $conn;
 
 	public function __construct()
 	{
 		$this->conn = new Conn('dbkairos');
 	}
 
-	public function get_list_employees($data){
-		// return [
-		// 	"state" => "success",
-		// 	"result" => [
-		// 		"stats" => [
-		// 			"totalEmployees" => 12,
-		// 			"activeAgents" => 8,
-		// 			"avgResolutionTime" => "4.2 hrs",
-		// 			"avgRating" => 4.6
-		// 		],
-		// 		"employees" => [		
-		// 			[
-		// 				"id" => "OP-1001",
-		// 				"name" => "Andrea Salgado",
-		// 				"email" => "asalgado@kairos.app",
-		// 				"role" => "Operador T1",
-		// 				"department" => "Atención Peticiones",
-		// 				"status" => "Activo",
-		// 				"joinDate" => "2025-01-10",
-		// 				"performance" => [
-		// 					"ticketsResolved" => 345,
-		// 					"pendingTickets" => 12,
-		// 					"avgTime" => "2.1 hrs",
-		// 					"csatRating" => 4.8,
-		// 					"resolutionRate" => 92
-		// 				]
-		// 			],
-		// 			[
-		// 				"id" => "OP-1002",
-		// 				"name" => "Felipe Vargas",
-		// 				"email" => "fvargas@kairos.app",
-		// 				"role" => "Agente T2",
-		// 				"department" => "Soporte Quejas",
-		// 				"status" => "Activo",
-		// 				"joinDate" => "2025-03-15",
-		// 				"performance" => [
-		// 					"ticketsResolved" => 142,
-		// 					"pendingTickets" => 4,
-		// 					"avgTime" => "3.5 hrs",
-		// 					"csatRating" => 4.2,
-		// 					"resolutionRate" => 88
-		// 				]
-		// 			],
-		// 			[
-		// 				"id" => "OP-1003",
-		// 				"name" => "Mariana Gómez",
-		// 				"email" => "mgomez@kairos.app",
-		// 				"role" => "Supervisor",
-		// 				"department" => "Gerencia PQRS",
-		// 				"status" => "Activo",
-		// 				"joinDate" => "2024-11-05",
-		// 				"performance" => [
-		// 					"ticketsResolved" => 850,
-		// 					"pendingTickets" => 0,
-		// 					"avgTime" => "1.5 hrs",
-		// 					"csatRating" => 4.9,
-		// 					"resolutionRate" => 98
-		// 				]
-		// 			],
-		// 			[
-		// 				"id" => "OP-1004",
-		// 				"name" => "Esteban Ramos",
-		// 				"email" => "eramos@kairos.app",
-		// 				"role" => "Operador T1",
-		// 				"department" => "Facturación y Reclamos",
-		// 				"status" => "Vacaciones",
-		// 				"joinDate" => "2026-01-20",
-		// 				"performance" => [
-		// 					"ticketsResolved" => 45,
-		// 					"pendingTickets" => 1,
-		// 					"avgTime" => "4.8 hrs",
-		// 					"csatRating" => 3.9,
-		// 					"resolutionRate" => 75
-		// 				]
-		// 			]
-		// 		]
-        //     ]
-		// ];
+	private function get_performance_metrics($employee_id) {
+		// Simulación de métricas de rendimiento
+		return [
+			'ticketsResolved' => rand(50, 500),
+			'pendingTickets' => rand(0, 20),
+			'avgTime' => rand(1, 5) . ' hrs',
+			'csatRating' => round(rand(30, 50) / 10, 1),
+			'resolutionRate' => rand(70, 100) . '%'
+		];
+	}
 
-		$sql = "SELECT employees.id, CONCAT(first_name, ' ', last_name) AS name, email, role, phone, position as department, 
-						DATE(employees.created_at) as joinDate, estado as status
+	private function get_stats_metrics($res) {
+		$activeAgents = 0;
+		foreach ($res as &$employee) {
+			$activeAgents += ($employee['status'] === 'Activo') ? 1 : 0;
+		}
+		return [
+			'totalEmployees' => count($res),
+			'activeAgents' => $activeAgents,
+			'avgResolutionTime' => round(rand(1, 5) + rand(0, 9)/10, 1) . ' hrs',
+			'avgRating' => round(rand(30, 50) / 10, 1)
+		];
+	}
+
+	public function get_list_employees(Employees $data){
+		$sql = "SELECT employees.id, users.id as usuario, employees.first_name, employees.last_name, CONCAT(first_name, ' ', last_name) AS name, email, role, 
+						position as department, emp_status as status
 					FROM employees
 						INNER JOIN users ON employees.user_id = users.id
 					WHERE users.is_active = true
 				ORDER BY employees.created_at DESC";
 		$params = [];
 		$res = $this->conn->sql($sql, $params);
-
+		
 		foreach ($res as &$employee) {
 			if($employee['id'] > 9) {
 				$employee['id'] = 'EMP-'.$employee['id'];
 			} else {
 				$employee['id'] = 'EMP-0'.$employee['id'];
 			}
-			$employee['performance'] = [
-				'ticketsResolved' => rand(50, 500),
-				'pendingTickets' => rand(0, 20),
-				'avgTime' => rand(1, 5) . ' hrs',
-				'csatRating' => round(rand(30, 50) / 10, 1),
-				'resolutionRate' => rand(70, 100) . '%'
-			];
+			$employee['performance'] = $this->get_performance_metrics($employee['id']);
 		}
 
 		$dataEmployees = [
-			'stats' => [
-				'totalEmployees' => count($res),
-				'activeAgents' => count($res), // Asumiendo que todos los empleados listados están activos
-				'avgResolutionTime' => round(rand(1, 5) + rand(0, 9)/10, 1) . ' hrs',
-				'avgRating' => round(rand(30, 50) / 10, 1)
-			],
+			'stats' => $this->get_stats_metrics($res),
 			'employees' => $res
 		];
 
@@ -137,38 +72,88 @@ class EmployeesController extends Employees
 		}
 	}
 
+	public function get_employee_data(Employees $data){
+
+		$sql = "SELECT employees.id, users.id as usuario, employees.first_name, employees.last_name, CONCAT(first_name, ' ', last_name) AS name, email, role, 
+						phone, position as department, users.password as prevpassword,
+						identitycard, contracttype,
+						DATE(employees.created_at) as joinDate, emp_status as status
+					FROM employees
+						INNER JOIN users ON employees.user_id = users.id
+					WHERE users.is_active = true
+						AND employees.id = :emp
+				ORDER BY employees.created_at DESC";
+		$params = [
+			'emp' => str_replace('EMP-', '', $data->getId())
+		];
+		$res = $this->conn->sql($sql, $params);
+		
+		if (is_array($res) && count($res) > 0) {
+			
+			$employee = $res[0]; // Obtener el primer (y único) registro del resultado
+			if($employee['id'] > 9) {
+				$employee['id'] = 'EMP-'.$employee['id'];
+			} else {
+				$employee['id'] = 'EMP-0'.$employee['id'];
+			}
+			if($employee['prevpassword'] != '' && $employee['prevpassword'] != null) {
+				$employee['prevpassword'] = '********';
+			} else {
+				$employee['prevpassword'] = '';
+			}
+			$employee['performance'] = $this->get_performance_metrics($employee['id']);
+	
+			$dataEmployees = [
+				'stats' => $this->get_stats_metrics($res),
+				'employees' => $employee
+			];
+
+			return ['state' => 'success', 'result' => $dataEmployees];
+		} else {
+			return ['state' => 'Error', 'result' => []];
+		}
+	}
+
     /**SET**/
-	private function save_user($data){
+	private function save_user(Employees $data){
 		$this->conn->begin();
-		$sql = "INSERT INTO users 
-					(id, username, password_hash, role, is_active, created_at, updated_at) 
-				VALUES 
-					(default, :username, :pass, :usrole, default, default, default) returning *";
+
 		$params = [
 			'username' => $data->getEmail(),
 			'pass' => $data->getPass(),
 			'usrole' => $data->getRole(),
 		];
-		$res = $this->conn->sql($sql, $params);
+	
+		if($data->getUsuario() && $data->getUsuario() != null) {
+			$params['id'] = $data->getUsuario();
+			$sql = "UPDATE users 
+					SET username = :username, password = :pass, role = :usrole, updated_at = default 
+					WHERE id = :id 
+					RETURNING *";
+		} else {
+			$sql = "INSERT INTO users 
+						(id, username, password, role, is_active, created_at, updated_at) 
+					VALUES 
+						(default, :username, :pass, :usrole, default, default, default) returning *";
+		}
 
+		$res = $this->conn->sql($sql, $params);
+		
 		if (is_array($res) && count($res) > 0) {
 			$this->conn->commit();
 			return ['state' => 'success', 'result' => $res];
 		} else {
 			$this->conn->rollback();
-			return ['state' => 'no', 'result' => []];
+			return ['state' => 'Error', 'result' => []];
 		}
 	}
-	public function set_new_employee($data)
+
+	public function set_employee(Employees $data)
 	{
 		$user = $this->save_user($data);
 		if ($user['state'] == 'success') {
 			$this->conn->begin();
-	
-			$sql = "INSERT INTO employees 
-						(id, user_id, first_name, last_name, email, phone, position, created_at, updated_at) 
-					VALUES 
-						(default, :userid, :firstname, :lastname, :email, NULL, :position, default, default) returning *";
+
 			$params = [
 				'userid' => $user['result'][0]['id'],
 				'firstname' => $data->getName(),
@@ -176,7 +161,23 @@ class EmployeesController extends Employees
 				'email' => $data->getEmail(),
 				// 'phone' => NULL,
 				'position' => $data->getDept(),
+				'identitycard' => $data->getIdCard(),
+				'contracttype' => $data->getContract()
 			];
+			var_dump($params);
+			if($data->getId() != "" && $data->getId() != null) {
+				$sql = "UPDATE employees 
+							SET user_id = :userid, first_name = :firstname, last_name = :lastname, email = :email, 
+							phone = NULL, position = :position, updated_at = default, identitycard = :identitycard, contracttype = :contracttype 
+						WHERE id = :id 
+						RETURNING *";
+				$params['id'] = str_replace('EMP-', '', $data->getId());
+			} else {
+				$sql = "INSERT INTO employees 
+							(id, user_id, first_name, last_name, email, phone, position, created_at, updated_at, contracttype, identitycard ) 
+						VALUES 
+							(default, :userid, :firstname, :lastname, :email, NULL, :position, default, default, :contracttype, :identitycard) returning *";
+			}
 			$res = $this->conn->sql($sql, $params);
 			
 			if (is_array($res) && count($res) > 0) {
@@ -189,11 +190,6 @@ class EmployeesController extends Employees
 		} else {
 			return ['state' => 'no', 'result' => []];
 		}
-	}
-
-	/**UP**/
-	public function update_employee($model){
-		
 	}
 
     public function __destruct()

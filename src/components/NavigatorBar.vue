@@ -5,9 +5,9 @@ import { useAuthStore } from '@/stores/auth';
 const authStore = useAuthStore();
 const router = useRouter();
 
-const logout = () => {
-    authStore.logout();
-    router.push('/login');
+async function logout() {
+    await authStore.handleLogout();
+    await router.push({ name: 'Login' })
 };
 
 </script>
@@ -26,29 +26,28 @@ const logout = () => {
                     </div>
                     <div class="offcanvas-body">
                         <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                            <template v-if="authStore.token">
+                            <template v-if="authStore.isLoggedIn">
                                 <li class="nav-item">
                                     <RouterLink class="nav-link" to="/dashboard">Dashboard</RouterLink>
                                 </li>
-                                <li class="nav-item">
-                                    <RouterLink class="nav-link" to="/employees/list">Empleados</RouterLink>
+                                <li class="nav-item" v-if="authStore.role === 'Administrador'">
+                                    <RouterLink class="nav-link" to="/employees">Empleados</RouterLink>
                                 </li>
                                 <!-- MÓDULO CLIENTES
-                                <li class="nav-item">
+                                <li class="nav-item" v-if="['Administrador', 'Supervisor', 'Operador T1'].includes(authStore.role)">
                                     <RouterLink class="nav-link" to="/clients">Clientes CRM</RouterLink>
                                 </li>
                                  -->
-                                <!-- MÓDULO PQRS: Operaciones Core
-                                <li class="nav-item dropdown">
+                                <!-- MÓDULO PQRS: Operaciones Core -->
+                                <li class="nav-item dropdown" v-if="['Administrador', 'Supervisor', 'Agente T2'].includes(authStore.role)">
                                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         Gestión PQRS
                                     </a>
                                     <ul class="dropdown-menu dropdown-menu-dark">
-                                        <li><RouterLink class="dropdown-item" to="/pqrs/create">Crear Nueva</RouterLink></li>
-                                        <li><RouterLink class="dropdown-item" to="/pqrs/list">Listado General</RouterLink></li>
+                                        <li><RouterLink class="dropdown-item" to="/pqrs">Crear Nueva</RouterLink></li>
+                                        <li><RouterLink class="dropdown-item" to="/pqrs/report">Informe PQRS</RouterLink></li>
                                     </ul>
                                 </li>
-                                 -->
                                 <li class="nav-item">
                                     <button class="btn nav-link" @click="logout">Salir</button>
                                 </li>

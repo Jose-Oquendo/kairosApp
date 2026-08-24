@@ -1,36 +1,36 @@
-import { ref } from 'vue'
-import moment from 'moment';
-import { defineStore } from 'pinia'
+import { ref } from "vue";
+import moment from "moment";
+import { defineStore } from "pinia";
 
-import { getCookie } from "../../../libs/bl/js/helpers/cookie.js";
+// import { getCookie } from "../../../libs/bl/js/helpers/cookie.js";
 import { appname, baseUrl } from "../config.js";
 const hoy = moment().format("YYYY-MM-DD");
 
-export const useMainStore = defineStore('counter', () => {
-  const app = ref(appname)
-	const session = ref(false)
-	const user = ref({})
-	const load = ref(false)
-	const mensaje = ref("")
-	const campos = ref(false)
-	const contract = ref(true)
-	const suc = ref("")
-	const range = ref({ dsd: hoy, hst: hoy })
-	const dias = ref(0)
-	const flag = ref({
-			admin: false,
-			bod: false,
-			tran: false,
-			lid: false,
-			inf: false,
-			camb: false,
-			ges: false,
-			serv: false,
-  })
+export const useMainStore = defineStore("counter", () => {
+  const app = ref(appname);
+  const session = ref(false);
+  const user = ref({});
+  const load = ref(false);
+  const mensaje = ref("");
+  const campos = ref(false);
+  const contract = ref(true);
+  const suc = ref("");
+  const range = ref({ dsd: hoy, hst: hoy });
+  const dias = ref(0);
+  const flag = ref({
+    admin: false,
+    bod: false,
+    tran: false,
+    lid: false,
+    inf: false,
+    camb: false,
+    ges: false,
+    serv: false,
+  });
 
   function setLoad() {
-			load.value = !load.value;
-	}
+    load.value = !load.value;
+  }
 
   function setSession(state, data) {
     state.session = data.est == "OK";
@@ -40,7 +40,7 @@ export const useMainStore = defineStore('counter', () => {
     };
   }
 
-	function setMessage(state, { user, est }) {
+  function setMessage(state, { user, est }) {
     state.mensaje = "";
     state.campos = false;
     state.campos = user.usr == "" || user.pass == "";
@@ -61,7 +61,7 @@ export const useMainStore = defineStore('counter', () => {
     }
   }
 
-  async function login(){
+  async function login() {
     setLoad();
     const data = {
       app: app,
@@ -80,25 +80,38 @@ export const useMainStore = defineStore('counter', () => {
     });
     req = await req.json();
 
-    setSession(req)
-    setMessage({ user, est: req.est })
-    setLoad()
+    setSession(req);
+    setMessage({ user, est: req.est });
+    setLoad();
   }
 
   const getCookie = (name) => {
-    const cookies = document.cookie
-    const parts = cookies.split(';')
-    let obj = {}
+    const cookies = document.cookie;
+    const parts = cookies.split(";");
+    let obj = {};
     for (let i in parts) {
-      let aux = ''
-      aux = parts[i].trim().split('=')
-      obj[aux[0]] = aux[1]
+      let aux = "";
+      aux = parts[i].trim().split("=");
+      obj[aux[0]] = aux[1];
     }
-    return (obj[name]) ? obj[name] : '';
-  }
+    return obj[name] ? obj[name] : "";
+  };
 
-  return { 
-    app, session, user, load, mensaje, campos, contract, suc, range, dias, flag,
-    login, setMessage, setSession, setLoad
-  }
-})
+  return {
+    app,
+    session,
+    user,
+    load,
+    mensaje,
+    campos,
+    contract,
+    suc,
+    range,
+    dias,
+    flag,
+    login,
+    setMessage,
+    setSession,
+    setLoad,
+  };
+});

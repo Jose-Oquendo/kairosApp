@@ -1,45 +1,20 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref } from 'vue';
 
 const props = defineProps({
-  id: {
-    type: String,
+  pqrsData: {
+    type: Object,
     required: true
+  },
+  isLoading: {
+    type: Boolean,
+    default: false
   }
 });
 
-const router = useRouter();
+const emit = defineEmits(['back']);
+
 const currentTab = ref('general'); // 'general', 'seguimiento', 'adjuntos'
-const isLoading = ref(true);
-
-const pqrsData = ref({});
-const timeline = ref([]);
-
-// Simulando carga de datos desde el Controller PHP
-onMounted(() => {
-  setTimeout(() => {
-    pqrsData.value = {
-      id: props.id,
-      type: 'Queja',
-      status: 'En Proceso',
-      date: '2026-03-21 10:30 AM',
-      citizenName: 'Juan Pérez',
-      citizenId: '1020304050',
-      email: 'juan.perez@example.com',
-      topic: 'Falla persistente en plataforma',
-      description: 'Llevo tres días intentando ingresar al sistema y siempre me arroja un error 500 temporal. Necesito respuesta urgente.'
-    };
-    
-    timeline.value = [
-      { date: '2026-03-21 10:30 AM', user: 'Sistema', action: 'Radicación generada exitosamente.', icon: '📩' },
-      { date: '2026-03-21 11:00 AM', user: 'Operador Admin', action: 'Caso asignado a Soporte Técnico Nivel 2.', icon: '🧑‍💻' },
-      { date: '2026-03-22 09:15 AM', user: 'Soporte T1', action: 'Se escaló por no respuesta y se pidió revisión BD.', icon: '⚙️' }
-    ];
-    
-    isLoading.value = false;
-  }, 800);
-});
 
 const setTab = (tab) => {
   currentTab.value = tab;
@@ -59,13 +34,13 @@ const getStatusBadge = (status) => {
   <div class="detail-container">
     <div v-if="isLoading" class="loading-state">
       <div class="spinner"></div>
-      <p>Cargando detalles de la Radicación {{ id }}...</p>
+      <p>Cargando detalles de la Radicación...</p>
     </div>
 
-    <div v-else class="content-wrapper">
+    <div v-else-if="pqrsData" class="content-wrapper">
       <header class="detail-header">
         <div class="header-main">
-          <button class="btn-back" @click="router.back()">← Volver</button>
+          <button class="btn-back" @click="emit('back')">← Volver</button>
           <div class="title-row">
             <h1 class="title">Operación de Radicado: {{ pqrsData.id }}</h1>
             <span class="status-badge" :class="getStatusBadge(pqrsData.status)">{{ pqrsData.status }}</span>
@@ -125,7 +100,7 @@ const getStatusBadge = (status) => {
         <!-- Tab: Seguimiento -->
         <section v-if="currentTab === 'seguimiento'" class="tab-pane fade-in">
           <div class="timeline">
-            <div v-for="(event, index) in timeline" :key="index" class="timeline-item">
+            <div v-for="(event, index) in pqrsData.timeline" :key="index" class="timeline-item">
               <div class="timeline-icon">{{ event.icon }}</div>
               <div class="timeline-content">
                 <div class="timeline-header">
@@ -158,9 +133,8 @@ const getStatusBadge = (status) => {
 
 <style scoped>
 .detail-container {
-  padding: 2.5rem;
-  background-color: #f8fafc;
-  min-height: calc(100vh - 60px);
+  padding: 0;
+  background-color: transparent;
   color: #334155;
   font-family: 'Inter', system-ui, sans-serif;
 }
@@ -266,9 +240,7 @@ const getStatusBadge = (status) => {
 .btn-outline-small { background: transparent; border: 1.5px solid #cbd5e1; color: #475569; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; }
 .btn-outline-small:hover { background: #f1f5f9; border-color: #94a3b8; }
 
-/* REGLAS MOBILE (Constraint final) */
 @media (max-width: 768px) {
-  .detail-container { padding: 1rem; }
   .detail-header { flex-direction: column; gap: 1rem; }
   .title-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .tabs-nav { overflow-x: auto; white-space: nowrap; padding-bottom: 0.5rem; }
