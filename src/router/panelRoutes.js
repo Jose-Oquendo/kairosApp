@@ -22,7 +22,7 @@ const panelRoutes = [
   {
     path: "/pqrs/report",
     name: "PqrsReport",
-    component: () => import("../views/pages/PqrsControlView.vue/index.js"),
+    component: () => import("../views/pages/PqrsControlView.vue"),
     meta: { requiresAuth: true },
   },
   /****************************** */

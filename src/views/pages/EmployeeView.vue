@@ -24,9 +24,6 @@ onMounted(() => {
       </div>
     </div>
     <div class="line-decoration"></div>
-
-
-
     <section v-if="!employeesStore.view_create">
       <div v-if="!employeesStore.view_details">
         <div>
